@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Bricolage Grotesque (Display) ─────────────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Outfit (Body) ──────────────────────────────────────────────── */
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Geist Mono (Code) ──────────────────────────────────────────── */
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Dark-first palette — energetic dark engagement platform */
+    --background: 0.13 0.008 265;
+    --foreground: 0.96 0.005 240;
+
+    --card: 0.17 0.012 265;
+    --card-foreground: 0.96 0.005 240;
+
+    --popover: 0.19 0.014 265;
+    --popover-foreground: 0.96 0.005 240;
+
+    /* Electric cyan-green primary */
+    --primary: 0.82 0.18 168;
+    --primary-foreground: 0.1 0.01 265;
+
+    --secondary: 0.22 0.016 265;
+    --secondary-foreground: 0.96 0.005 240;
+
+    --muted: 0.21 0.012 265;
+    --muted-foreground: 0.58 0.02 265;
+
+    /* Vivid violet accent */
+    --accent: 0.72 0.2 290;
+    --accent-foreground: 0.98 0.002 240;
+
+    --destructive: 0.65 0.24 22;
+    --destructive-foreground: 0.98 0.002 240;
+
+    --border: 0.28 0.018 265;
+    --input: 0.24 0.014 265;
+    --ring: 0.82 0.18 168;
+
+    /* Chart tokens */
+    --chart-1: 0.82 0.18 168;
+    --chart-2: 0.72 0.2 290;
+    --chart-3: 0.85 0.22 90;
+    --chart-4: 0.75 0.22 45;
+    --chart-5: 0.65 0.24 22;
+
+    /* Sidebar */
+    --sidebar: 0.15 0.01 265;
+    --sidebar-foreground: 0.96 0.005 240;
+    --sidebar-primary: 0.82 0.18 168;
+    --sidebar-primary-foreground: 0.1 0.01 265;
+    --sidebar-accent: 0.22 0.016 265;
+    --sidebar-accent-foreground: 0.96 0.005 240;
+    --sidebar-border: 0.24 0.016 265;
+    --sidebar-ring: 0.82 0.18 168;
+
+    /* Custom app tokens */
+    --xp-glow: oklch(0.82 0.18 168 / 0.35);
+    --accent-glow: oklch(0.72 0.2 290 / 0.35);
+    --gold: 0.85 0.22 90;
+    --gold-glow: oklch(0.85 0.22 90 / 0.4);
+    --flame: 0.75 0.22 45;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  .font-body {
+    font-family: "Outfit", system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: "Geist Mono", monospace;
+  }
+
+  .text-gradient-primary {
+    background: linear-gradient(135deg, oklch(0.82 0.18 168), oklch(0.72 0.2 290));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, oklch(0.85 0.22 90), oklch(0.75 0.22 45));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px var(--xp-glow), 0 2px 8px rgba(0,0,0,0.4);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px var(--accent-glow), 0 2px 8px rgba(0,0,0,0.4);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 16px var(--gold-glow);
+  }
+
+  .mesh-bg {
+    background-image:
+      radial-gradient(ellipse 60% 50% at 20% -10%, oklch(0.82 0.18 168 / 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 110%, oklch(0.72 0.2 290 / 0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 35% at 60% 50%, oklch(0.85 0.22 90 / 0.05) 0%, transparent 60%);
+  }
+
+  .card-glass {
+    background: oklch(0.17 0.012 265 / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(0.28 0.018 265 / 0.6);
+  }
+
+  .noise-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .xp-bar {
+    background: linear-gradient(90deg, oklch(0.82 0.18 168), oklch(0.72 0.2 290));
+    border-radius: 9999px;
+    box-shadow: 0 0 10px oklch(0.82 0.18 168 / 0.5);
+  }
+
+  .nav-item-active {
+    background: oklch(0.82 0.18 168 / 0.15);
+    color: oklch(0.82 0.18 168);
+    border-left: 3px solid oklch(0.82 0.18 168);
+  }
+
+  .badge-pill {
+    background: oklch(0.82 0.18 168 / 0.15);
+    color: oklch(0.82 0.18 168);
+    border: 1px solid oklch(0.82 0.18 168 / 0.3);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
